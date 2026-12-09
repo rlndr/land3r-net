@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
-import { Activity, ArrowRight, BookOpen, Clock, Gamepad2, MonitorPlay, Orbit, Radar, Satellite, Sparkles, Speaker } from 'lucide-react'
+import { Activity, BookOpen, Clock, Gamepad2, MonitorPlay, Orbit, Radar, Satellite, Sparkles, Speaker } from 'lucide-react'
+import { retroSfx } from '../lib/retro/sfx'
 
 const projects = [
   {
@@ -79,25 +80,51 @@ export default function ProjectsPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-brass mb-2">Projects</h1>
-      <p className="text-zinc-400 mb-10">A collection of tools and experiments.</p>
+      <div className="mb-10 border-b-2 border-zinc-800 pb-5">
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-zinc-500 mb-2">
+          STAGE SELECT // A.D. 2101
+        </p>
+        <h1 className="font-pixel text-xl sm:text-2xl text-phosphor phosphor-glow mb-3">
+          PROJECTS
+        </h1>
+        <p className="font-mono text-sm text-zinc-400">
+          A collection of tools and experiments. All your projects are belong to us.
+        </p>
+      </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        {projects.map((project) => {
+      <div className="grid gap-5 sm:grid-cols-2">
+        {projects.map((project, index) => {
           const Icon = project.icon
+          const stage = String(index + 1).padStart(2, '0')
           return (
             <button
               key={project.href}
-              onClick={() => navigate(project.href)}
-              className="text-left p-5 rounded-xl border border-zinc-800 bg-zinc-900 hover:border-zinc-700 hover:bg-zinc-800/60 transition-colors group"
+              type="button"
+              onClick={() => {
+                retroSfx.play('confirm')
+                navigate(project.href)
+              }}
+              className="text-left p-5 border-2 border-zinc-800 bg-zinc-900 shadow-pixel hover:border-phosphor hover:bg-zinc-900/90 hover:shadow-pixel-glow active:translate-x-[2px] active:translate-y-[2px] active:shadow-pixel-sm transition-all group flex flex-col"
             >
-              <div className="flex items-center gap-2 mb-3">
-                <Icon size={18} className={project.accent} />
-                <span className="font-semibold text-zinc-100 text-sm">{project.title}</span>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Icon size={18} className={`${project.accent} shrink-0`} />
+                  <span className="font-semibold text-zinc-100 group-hover:text-phosphor transition-colors text-sm truncate">
+                    {project.title}
+                  </span>
+                </div>
+                <span className="font-pixel text-[9px] text-zinc-500 group-hover:text-phosphor-dark shrink-0">
+                  STG-{stage}
+                </span>
               </div>
-              <p className="text-zinc-400 text-sm leading-relaxed mb-4">{project.description}</p>
-              <span className="inline-flex items-center gap-1 text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors">
-                View project <ArrowRight size={12} />
+
+              <p className="text-zinc-400 text-sm leading-relaxed mb-4 flex-1">
+                {project.description}
+              </p>
+
+              <span className="inline-flex items-center gap-1.5 font-pixel text-[10px] uppercase text-zinc-500 group-hover:text-phosphor transition-colors">
+                <span aria-hidden="true" className="opacity-0 group-hover:opacity-100">▸</span>
+                <span>Launch</span>
               </span>
             </button>
           )
