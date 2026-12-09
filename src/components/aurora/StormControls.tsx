@@ -40,7 +40,7 @@ export default function StormControls({ activePreset, kp, onPreset, onKp }: Prop
             step={0.1}
             value={kp}
             onChange={(ev) => onKp(Number(ev.target.value))}
-            className="flex-1 accent-[#d8b553]"
+            className="flex-1 accent-phosphor"
           />
           <span className="font-mono text-sm text-zinc-200 w-8 text-right">{kp.toFixed(1)}</span>
         </label>

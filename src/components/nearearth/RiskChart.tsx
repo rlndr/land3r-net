@@ -59,7 +59,7 @@ export default function RiskChart({ objects, year, selected, onSelect }: Props) 
     canvas.width = Math.round(width * dpr)
     canvas.height = Math.round(HEIGHT * dpr)
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    ctx.fillStyle = '#18181b'
+    ctx.fillStyle = '#07140a'
     ctx.fillRect(0, 0, width, HEIGHT)
 
     const y = (ps: number) => MARGIN.top + (1 - (Math.max(PS_LOW, Math.min(PS_HIGH, ps)) - PS_LOW) / (PS_HIGH - PS_LOW)) * (HEIGHT - MARGIN.top - MARGIN.bottom)
@@ -77,20 +77,20 @@ export default function RiskChart({ objects, year, selected, onSelect }: Props) 
     }
     // Top-left of each band, where the fewest objects are
     ctx.textAlign = 'left'
-    ctx.fillStyle = '#a1a1aa'
+    ctx.fillStyle = '#74cc86'
     ctx.fillText(bands[1].label, left + 6, y(0) + 14)
     ctx.fillText(bands[2].label, left + 6, y(-2) + 14)
 
     ctx.textAlign = 'right'
     for (const ps of [0, -2, -4, -6, -8, -10]) {
-      ctx.fillStyle = '#a1a1aa'
+      ctx.fillStyle = '#74cc86'
       ctx.fillText(String(ps), left - 6, y(ps) + 4)
     }
 
     ctx.textAlign = 'center'
     for (const span of [1, 10, 100, 500]) {
       const x = left + (Math.log10(span + 1) / LOG_MAX_YEARS) * (right - left)
-      ctx.fillStyle = '#a1a1aa'
+      ctx.fillStyle = '#74cc86'
       ctx.fillText(String(year + span), x, HEIGHT - 8)
     }
 
@@ -103,7 +103,7 @@ export default function RiskChart({ objects, year, selected, onSelect }: Props) 
 
     const chosen = plotted.find((p) => p.object.des === selected)
     if (chosen) {
-      ctx.strokeStyle = '#d8b553'
+      ctx.strokeStyle = '#39ff6a'
       ctx.lineWidth = 2
       ctx.beginPath()
       ctx.arc(chosen.x, chosen.y, chosen.r + 4, 0, Math.PI * 2)

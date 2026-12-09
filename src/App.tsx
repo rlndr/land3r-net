@@ -13,6 +13,7 @@ import TimeDilationPage from './pages/TimeDilationPage'
 import ScreenRipperPage from './pages/ScreenRipperPage'
 import AuroraPage from './pages/AuroraPage'
 import NearEarthPage from './pages/NearEarthPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
           <Route index element={<BlogPage />} />
           <Route path=":slug" element={<BlogPostPage />} />
         </Route>
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   )

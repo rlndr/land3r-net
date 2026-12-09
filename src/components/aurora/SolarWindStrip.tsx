@@ -138,7 +138,7 @@ export default function SolarWindStrip() {
                   value={index}
                   onChange={(ev) => setReplayIndex(Number(ev.target.value))}
                   aria-label="Time within the last 24 hours"
-                  className="flex-1 min-w-[160px] accent-[#d8b553]"
+                  className="flex-1 min-w-[160px] accent-phosphor"
                 />
               )}
             </>
