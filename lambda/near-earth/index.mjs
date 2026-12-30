@@ -2,7 +2,7 @@
 // Near Earth page. None of JPL's APIs allow browser requests, so this serves them compactly from
 // the page's own origin (an Amplify 200 rewrite in production, dev-server.mjs locally).
 //
-// Deploy notes: Node.js 22.x runtime, timeout 60s, index.mjs and transform.mjs in the same package.
+// Deploy notes: Node.js 26.x runtime, timeout 60s, index.mjs and transform.mjs in the same package.
 // The Function URL is public, so designations from the path are only ever used if they are on the
 // current flyby or risk list: this must never become a general proxy to JPL.
 
