@@ -6,7 +6,7 @@
 // the parsed payload is cached in module scope for the rest of the UTC day, so a
 // warm container makes at most one upstream pass per day.
 //
-// Deploy notes: Node.js 22.x runtime, timeout 60s (cold pass takes ~10-20s of
+// Deploy notes: Node.js 26.x runtime, timeout 60s (cold pass takes ~10-20s of
 // sequential NASA queries). CORS is configured on the Function URL, not here —
 // returning CORS headers as well would duplicate them.
 
